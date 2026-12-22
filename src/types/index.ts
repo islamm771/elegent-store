@@ -1,4 +1,4 @@
-type category = {
+export type category = {
   id: string;
   title: string;
   href: string;
@@ -8,4 +8,4 @@ type category = {
   where: Record<string, string>;
 }
 
-type categoryTab = "all" | "women" | "men" | "atelier";
+export type categoryTab = "all" | "women" | "men" | "atelier";

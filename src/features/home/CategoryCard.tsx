@@ -1,3 +1,4 @@
+import { category } from "@/types";
 import { ArrowRightIcon } from "@/ui";
 import Link from "next/link";
 import { Photo } from "./Photo";
