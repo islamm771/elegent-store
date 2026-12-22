@@ -9,3 +9,11 @@ export type category = {
 }
 
 export type categoryTab = "all" | "women" | "men" | "atelier";
+
+export const NEXT: Record<string, { to: string; label: string } | undefined> = {
+  CONFIRMED: { to: "PACKED", label: "Mark packed" },
+  PACKED: { to: "SHIPPED", label: "Out for delivery" },
+  SHIPPED: { to: "DELIVERED", label: "Mark delivered" },
+};
+
+export type NextStatus = "PACKED" | "SHIPPED" | "DELIVERED"

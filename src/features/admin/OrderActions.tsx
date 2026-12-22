@@ -1,7 +1,7 @@
 "use client";
 import { ApiError, errorText } from "@/lib/api/http";
 import { ordersApi } from "@/services/orders";
-import { NEXT } from "@/types";
+import { NEXT, NextStatus } from "@/types";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -17,7 +17,7 @@ export function OrderActions({ number, status, cod }: { number: string; status: 
     if (target === "DELIVERED" && cod && !confirm("Cash was collected from the customer?")) return;
     setBusy(true); setErr(null);
     try {
-      await ordersApi.setStatus(number, target)
+      await ordersApi.setStatus(number, target as NextStatus)
       router.refresh();
     } catch (e) {
       setErr(errorText(e, { 403: "Not allowed.", 409: "Already changed — refreshing." }, "Failed, try again."));
