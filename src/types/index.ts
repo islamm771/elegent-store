@@ -8,4 +8,4 @@ export type category = {
   where: Record<string, string>;
 }
 
-export type categoryTab = "all" | "women" | "men" | "atelier";
+type categoryTab = "all" | "women" | "men" | "atelier";
